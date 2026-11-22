@@ -19,7 +19,7 @@ Warden starts from Anope 2.1, so an existing Anope 2.x install can move over wit
 * **Protocol module `ratbox` is gone.** If you were using it for an ircd-ratbox network, there is no replacement; Solanum users should load `solanum`, which no longer needs it.
 * **Third-party modules must be rebuilt**, and any that use the `Anope::` namespace need it renamed to `Warden::`. Most of the time that is a search-and-replace.
 * **Lists stop at 50 entries.** `FORBID`, `AKILL`, `SNLINE` and `SQLINE` `LIST` show the first 50 unless you give a range such as `LIST 51-100`. Scripts that expect the whole list in one go should ask for a range, or you can set `listmax = 0` in that module's block to get the old behaviour back.
-* **`NickServ RECOVER` can switch accounts.** With the nick's password (or a matching certificate), `RECOVER` now logs you out of your current account and into the nick's one, and moves you to the nick even when it is offline or held. The example config also adds `NickServ LOGIN <nick> <password>` as another name for it. Opers recovering a nick through the `nickserv/recover` privilege are not switched away from their own account.
+* **`NickServ LOGIN <nick> <password>` is new.** It logs you out of your current account, logs you in to the nick's account and moves you to the nick, whether it is in use, held or free. `RECOVER` works exactly as in Anope. To disable `LOGIN`, remove its `command` line from `nickserv.conf`. Opers using the `nickserv/recover` privilege without a password are not switched away from their own account.
 
 ## Suggested steps
 
