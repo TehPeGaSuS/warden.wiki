@@ -20,6 +20,7 @@ Warden is IRC services (NickServ, ChanServ, OperServ, BotServ, HostServ, MemoSer
 * Solanum is supported directly, and AKILLs and SNLINEs actually reach it.
 * `NickServ CERT ADD <fingerprint>` lets you add a certificate you aren't connected with. It stays pending until you confirm it by logging in with your password while using that certificate.
 * A TLS link to the IRCd can be pinned to the IRCd's key with `uplink { spkifp }`, so nobody can intercept the link password.
+* `enc_pbkdf2` hashes passwords with PBKDF2 and reads Atheme's `pbkdf2v2` hashes, so users keep their passwords when a network moves from Atheme.
 * ircd-ratbox support has been removed.
 
 Warden is developed with AI assistance. Every change is reviewed and tested by a human before release.

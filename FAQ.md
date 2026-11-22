@@ -40,6 +40,17 @@ That's on purpose: a list with thousands of entries can flood you off the networ
 
 `/msg NickServ CERT ADD <fingerprint>`. The fingerprint is stored as **pending** for an hour (set by `pendingexpiry` in the `ns_cert` block). To confirm it, connect using that certificate and identify with your password. Until then, it logs nobody in and doesn't stop anyone else from adding it. Fingerprints are public, so this stops someone from tying your certificate to their own account. `CERT LIST` shows pending entries, and `CERT DEL` removes them.
 
+### We're moving from Atheme. Do users keep their passwords?
+
+Usually, yes. Load `db_atheme` to import the Atheme database, and load the encryption modules matching the hashes Atheme used:
+
+* `enc_pbkdf2` for `pbkdf2v2` (Atheme's default);
+* `enc_bcrypt`, `enc_argon2` or `enc_posix` for the others.
+
+Each password is re-hashed with your primary encryption module the first time its owner logs in.
+
+A few Atheme formats can't be read: the old `pbkdf2` module, `pbkdf2v2` with MD5, `scrypt` and `crypt3-des`. Those accounts get a random password, and their owners need to reset it. SCRAM hashes with non-ASCII passwords may not verify either, because Warden doesn't apply SASLprep.
+
 ### Can I use Anope modules?
 
 Third-party modules written for Anope 2.1 usually work after renaming `Anope::` to `Warden::` and rebuilding. Put them in `modules/third` and re-run `Config`, `make` and `make install`.
