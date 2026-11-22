@@ -1,0 +1,45 @@
+# FAQ
+
+### Warden starts but never links.
+
+Run `bin/warden --nofork --debug` and watch the IRCd's server notices at the same time. The usual causes are:
+
+* the password differs between the two sides;
+* `serverinfo { name }` doesn't match the IRCd's link block;
+* the IRCd isn't listening on that port for servers;
+* the wrong protocol module is loaded;
+* on Solanum and ircd-hybrid, `serverinfo { id }` is missing or clashes with another server.
+
+See [[Linking to your IRCd]].
+
+### Services link, but can't set modes or bans (UnrealIRCd).
+
+The services server name is missing from `ulines {}` in `unrealircd.conf`, or the IRCd hasn't been rehashed since you added it.
+
+### How do I make myself a services operator?
+
+Register your nick with NickServ, then add it to an `oper` block in `warden.conf` (look for the commented examples), with the type you want, such as `Services Root`. `/msg OperServ RELOAD` or restart. Identify to NickServ, and `/msg OperServ OPER LIST` should list you.
+
+### Where is my database, and how do I back it up?
+
+By default it is `data/warden.json`. Warden also keeps rotating copies in `data/backups/`. To make your own copy, either stop Warden first, or run `/msg OperServ UPDATE` to write the database to disk and copy it right after.
+
+### I forbid a whole list of email domains and RELOAD used to freeze services.
+
+Not any more. File-based forbids load in well under a second, even with tens of thousands of lines. Use `FORBID LIST EMAIL 1-100` and so on to page through them.
+
+### LIST only shows 50 entries.
+
+That's on purpose: a list with thousands of entries can flood you off the network. Give a range, for example `AKILL LIST 51-100`, or set `listmax` in the module's configuration block. `0` means no limit.
+
+### How do I remove lots of BotServ bots?
+
+`/msg BotServ BOT DEL Spam*` removes every bot whose nick starts with `Spam`. Separate several masks with commas, and put `!` in front of a mask to keep the bots it matches, for example `BOT DEL *,!Chii,!Mahoro`. Bots defined in the configuration, such as the services themselves, are never removed.
+
+### Can I use Anope modules?
+
+Third-party modules written for Anope 2.1 usually work after renaming `Anope::` to `Warden::` and rebuilding. Put them in `modules/third` and re-run `Config`, `make` and `make install`.
+
+### Will Anope's documentation apply?
+
+Mostly, yes. The commands and configuration are the same apart from the differences listed on [[Home]] and [[Coming from Anope]]. Please don't ask the Anope team for help with Warden, though; ask here.
