@@ -9,6 +9,8 @@ Warden starts from Anope 2.1, so an existing Anope 2.x install can move over wit
 ## What carries over
 
 * **The database.** If Warden finds no `warden.json` but does find `anope.json`, it copies it to `warden.json` and loads that. The original stays where it was. The same applies to the old flatfile database (`anope.db`).
+* **SQL databases (`db_sql`, `db_sql_live`).** If you never set `prefix`, Anope's tables are called `anope21_*` and Warden's default is `warden21_*`. On its first start Warden renames the `anope21_*` tables to `warden21_*` and logs how many it renamed. It leaves them alone if you set `prefix` yourself or if `warden21_*` tables already exist. **Stop Anope first**: an Anope still running against that database would lose its tables. To go back to Anope, rename them back, for example on MySQL/MariaDB `RENAME TABLE warden21_NickCore TO anope21_NickCore;` for each table (SQLite: `ALTER TABLE warden21_NickCore RENAME TO anope21_NickCore;`). Chanstats tables (`chanstats21_*`) are unchanged.
+* **Atheme import settings.** `db_atheme`'s `cs_set_misc` / `ns_set_misc` blocks still accept the old `anope = "..."` key alongside `warden = "..."`.
 * **The configuration.** If there is no `warden.conf` and you did not pass `--config`, Warden loads `anope.conf` and warns you. Rename it to `warden.conf` once you are happy.
 * **RPC clients.** The JSON-RPC interface still accepts the old `anope.*` method names alongside the new `warden.*` ones, so tools such as MagIRC keep working. The old names are deprecated and will go away in a future release.
 * **XML-RPC is gone.** The `xmlrpc` module was removed; load `jsonrpc` instead (same methods, same tokens).
