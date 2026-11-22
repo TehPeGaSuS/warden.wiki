@@ -26,8 +26,8 @@ Warden starts from Anope 2.1, so an existing Anope 2.x install can move over wit
 1. Build and install Warden into a new directory ([[Installing]]). Don't install over Anope.
 2. Copy your Anope `conf/` and `data/` into the new install.
 3. Stop Anope.
-4. Start Warden in the foreground (`./bin/warden --nofork`) and check that it links and your accounts are there.
-5. Rename `anope.conf` to `warden.conf` and stop Warden from warning.
+4. Rename `anope.conf` to `warden.conf` so Warden does not warn about it.
+5. Start Warden in the foreground (`./bin/warden --nofork`) and check that it links and your accounts are there.
 6. Start it normally.
 
 If something does not carry over, please open an issue.
