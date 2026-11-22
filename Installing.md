@@ -20,7 +20,7 @@ cd warden
 
 ## Optional: enable extra modules
 
-Some modules are disabled because they need an extra library: the MySQL and SQLite backends, LDAP, the TLS modules (needed to link over TLS), regex engines, Argon2 password hashing and XML-RPC. To turn them on:
+Some modules are disabled because they need an extra library: the MySQL and SQLite backends, LDAP, the TLS modules (needed to link over TLS), regex engines, and Argon2 password hashing. To turn them on:
 
 ```
 ./extras

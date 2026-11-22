@@ -10,7 +10,8 @@ Warden starts from Anope 2.1, so an existing Anope 2.x install can move over wit
 
 * **The database.** If Warden finds no `warden.json` but does find `anope.json`, it copies it to `warden.json` and loads that. The original stays where it was. The same applies to the old flatfile database (`anope.db`).
 * **The configuration.** If there is no `warden.conf` and you did not pass `--config`, Warden loads `anope.conf` and warns you. Rename it to `warden.conf` once you are happy.
-* **RPC clients.** The JSON-RPC and XML-RPC interfaces still accept the old `anope.*` method names alongside the new `warden.*` ones, so tools such as MagIRC keep working. The old names are deprecated and will go away in a future release.
+* **RPC clients.** The JSON-RPC interface still accepts the old `anope.*` method names alongside the new `warden.*` ones, so tools such as MagIRC keep working. The old names are deprecated and will go away in a future release.
+* **XML-RPC is gone.** The `xmlrpc` module was removed; load `jsonrpc` instead (same methods, same tokens).
 
 ## What you need to change
 
