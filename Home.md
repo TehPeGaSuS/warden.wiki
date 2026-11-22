@@ -18,6 +18,8 @@ Warden is IRC services (NickServ, ChanServ, OperServ, BotServ, HostServ, MemoSer
 * `AKILL`, `SNLINE` and `SQLINE` lists stop at 50 entries unless you ask for a range, so a big list no longer floods you off the network.
 * `BOT DEL` takes masks, so you can remove many BotServ bots at once.
 * Solanum is supported directly, and AKILLs and SNLINEs actually reach it.
+* `NickServ CERT ADD <fingerprint>` lets you add a certificate you aren't connected with. It stays pending until you confirm it by logging in with your password while using that certificate.
+* A TLS link to the IRCd can be pinned to the IRCd's key with `uplink { spkifp }`, so nobody can intercept the link password.
 * ircd-ratbox support has been removed.
 
 Warden is developed with AI assistance. Every change is reviewed and tested by a human before release.

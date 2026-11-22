@@ -36,6 +36,10 @@ That's on purpose: a list with thousands of entries can flood you off the networ
 
 `/msg BotServ BOT DEL Spam*` removes every bot whose nick starts with `Spam`. Separate several masks with commas, and put `!` in front of a mask to keep the bots it matches, for example `BOT DEL *,!Chii,!Mahoro`. Bots defined in the configuration, such as the services themselves, are never removed.
 
+### How do I add a certificate I'm not connected with right now?
+
+`/msg NickServ CERT ADD <fingerprint>`. The fingerprint is stored as **pending** for an hour (set by `pendingexpiry` in the `ns_cert` block). To confirm it, connect using that certificate and identify with your password. Until then, it logs nobody in and doesn't stop anyone else from adding it. Fingerprints are public, so this stops someone from tying your certificate to their own account. `CERT LIST` shows pending entries, and `CERT DEL` removes them.
+
 ### Can I use Anope modules?
 
 Third-party modules written for Anope 2.1 usually work after renaming `Anope::` to `Warden::` and rebuilding. Put them in `modules/third` and re-run `Config`, `make` and `make install`.

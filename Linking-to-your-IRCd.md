@@ -98,6 +98,37 @@ service {
 
 Solanum has no `shared {}` block for services; the `service {}` block is what grants them their powers.
 
+## Linking over TLS
+
+Load a TLS module (`ssl_openssl` or `ssl_gnutls`, enabled with `./extras`), point `uplink { port }` at a TLS server port on the IRCd, and set `ssl = yes`.
+
+On its own, that encrypts the link but doesn't check who is at the other end. To make sure Warden only links to *your* IRCd, pin its public key:
+
+```
+uplink
+{
+	host = "127.0.0.1"
+	port = 6901
+	ssl = yes
+	password = "change-me"
+	spkifp = "//cPQMbDCHguhuW7Wg3p0b0fIzUvNKs/aFdW8aaoM9M="
+}
+```
+
+If the key doesn't match, Warden drops the connection before sending its password, and logs the fingerprint it actually got. To change the IRCd's key without downtime, list both the old and the new fingerprint, separated by a space.
+
+To get the value:
+
+* **UnrealIRCd:** run `./unrealircd spkifp` on the IRCd's machine.
+* **Any IRCd:** run this on its certificate:
+
+  ```
+  openssl x509 -in server.pem -pubkey -noout | openssl pkey -pubin -outform der \
+    | openssl dgst -sha256 -binary | base64
+  ```
+
+It works the other way round too. Give Warden a client certificate (`cert` and `key` in the TLS module's block), and the IRCd can pin it. On UnrealIRCd, use `password "<Warden's spkifp>" { spkifp; }` in the link block.
+
 ## Checking the link
 
 Start Warden in the foreground with debugging on, so you can see what happens:
