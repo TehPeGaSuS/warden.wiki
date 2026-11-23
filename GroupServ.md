@@ -12,7 +12,7 @@ It is included by default through `groupserv.example.conf`. Remove that `include
 | `f` | Change members' flags |
 | `A` | View the member list |
 | `m` | Read memos sent to the group (coming soon) |
-| `c` | Get the group's channel access (coming soon) |
+| `c` | Get the group's channel access |
 | `v` | Take vhosts offered to the group (coming soon) |
 | `s` | Use `SET` on the group |
 | `i` | Invite accounts to the group |
@@ -32,7 +32,7 @@ It is included by default through `groupserv.example.conf`. Remove that `include
 | `INFO !group` | Show a group; founders and member count only for members, unless it is public |
 | `LIST [pattern]` | List public groups (all groups for opers with `groupserv/auspex`) |
 | `LISTCHANS !group` | Channel access lists the group is on (needs `c`) |
-| `SET !group option [value]` | `DESCRIPTION`, `URL`, `EMAIL`, `CHANNEL`, `JOINFLAGS`, `PUBLIC` (need `s`); `OPEN`, `GROUPNAME` (need `F`); `ACSNOLIMIT`, `REGNOLIMIT` (opers with `groupserv/admin`) |
+| `SET !group option [value]` | `DESCRIPTION`, `URL`, `EMAIL`, `CHANNEL`, `JOINFLAGS`, `PUBLIC`, `NEVEROP` (need `s`); `OPEN`, `GROUPNAME` (need `F`); `ACSNOLIMIT`, `REGNOLIMIT` (opers with `groupserv/admin`) |
 | `FDROP !group`, `FFLAGS !group account changes` | Operator versions of `DROP` and `FLAGS`, with the `groupserv/fdrop` and `groupserv/fflags` permissions |
 
 `SET !group OPEN ON` only works if `enable_open_groups = yes` in the `groupserv` module block.
@@ -45,6 +45,22 @@ Members are stored by account, not by nick. So:
 * If a group's last founder is dropped, the longest-standing member who could change flags becomes founder (or else the longest-standing member). A group with no members left is dropped.
 * Renaming an account (changing its display nick) keeps its memberships.
 
+## Groups on channel access lists
+
+A group can be put on any channel access list by name, with ACCESS, FLAGS or the XOP commands:
+
+```
+/msg ChanServ FLAGS #chan !staff AOP
+/msg ChanServ ACCESS #chan ADD !staff 5
+/msg ChanServ SOP #chan ADD !staff
+```
+
+Members with the `c` flag (and not `b`) then get that access, exactly as if they were on the list themselves: auto-op, `WHY`, every privilege. `LISTCHANS !group` shows where a group is. Renaming a group with `SET GROUPNAME` updates these entries, and dropping it removes them. A group with `SET NEVEROP ON` can't be added.
+
+## Members-only channels
+
+`/msg ChanServ SET GROUPONLY #chan !group` only lets members of the group join the channel; anyone else is banned and kicked. Users with access to the channel and services operators are always let in, and banned members (`b`) count as outsiders. `SET GROUPONLY #chan OFF` turns it off. `CS INFO` shows it as "Group only".
+
 ## Not done yet
 
-Groups in ChanServ access lists (`c`), memos to groups (`m`), group vhosts (`v`) and `SET NEVEROP` are planned next.
+Memos to groups (`m`) and group vhosts (`v`) are planned next.
