@@ -138,3 +138,7 @@ Start Warden in the foreground with debugging on, so you can see what happens:
 ```
 
 A good link logs `Successfully connected to uplink`. If it doesn't, the IRCd's server notices usually say why: wrong password, unknown server name, or no link block for that address.
+
+## Dead links
+
+If the uplink disappears without closing the connection (its machine loses network, a firewall or NAT drops the session), Warden notices on its own: after `pingfreq` (default 2 minutes) without hearing from the uplink it sends a PING, and if nothing arrives within `pingtimeout` (default 1 minute) it logs `Ping timeout`, drops the link and reconnects after `retrywait`. These live in the `options` block; `pingfreq = 0` turns the check off.
