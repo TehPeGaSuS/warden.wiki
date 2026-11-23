@@ -25,6 +25,21 @@ Other useful options (`warden --help` lists them all):
 
 Either `/msg OperServ RELOAD` from IRC, or send the process `SIGHUP`. Large forbid files are fine to reload; they take well under a second.
 
+## Log files
+
+By default each `log` block writes to a dated file (`services.log.20261123`), starts a new one every day and deletes files older than `logage` days. Set `rotate = no` in the block to write to plain `services.log` instead; `logage` is then ignored. To rotate it with logrotate, send Warden `SIGHUP` in `postrotate` so it reopens the file:
+
+```
+/home/warden/warden/logs/services.log {
+    weekly
+    rotate 8
+    compress
+    postrotate
+        pkill -HUP -x warden
+    endscript
+}
+```
+
 ## Stopping
 
 `/msg OperServ SHUTDOWN` saves the databases and quits. `/msg OperServ RESTART` saves and starts again.
