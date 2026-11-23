@@ -11,9 +11,9 @@ It is included by default through `groupserv.example.conf`. Remove that `include
 | `F` | Founder: everything, including `SET OPEN`, `SET GROUPNAME` and `DROP` |
 | `f` | Change members' flags |
 | `A` | View the member list |
-| `m` | Read memos sent to the group (coming soon) |
+| `m` | Get memos sent to the group |
 | `c` | Get the group's channel access |
-| `v` | Take vhosts offered to the group (coming soon) |
+| `v` | Take the group's vhost |
 | `s` | Use `SET` on the group |
 | `i` | Invite accounts to the group |
 | `b` | Banned: can't `JOIN` the group |
@@ -32,7 +32,8 @@ It is included by default through `groupserv.example.conf`. Remove that `include
 | `INFO !group` | Show a group; founders and member count only for members, unless it is public |
 | `LIST [pattern]` | List public groups (all groups for opers with `groupserv/auspex`) |
 | `LISTCHANS !group` | Channel access lists the group is on (needs `c`) |
-| `SET !group option [value]` | `DESCRIPTION`, `URL`, `EMAIL`, `CHANNEL`, `JOINFLAGS`, `PUBLIC`, `NEVEROP` (need `s`); `OPEN`, `GROUPNAME` (need `F`); `ACSNOLIMIT`, `REGNOLIMIT` (opers with `groupserv/admin`) |
+| `SET !group option [value]` | `DESCRIPTION`, `URL`, `EMAIL`, `CHANNEL`, `JOINFLAGS`, `PUBLIC`, `NEVEROP` (need `s`); `OPEN`, `GROUPNAME` (need `F`); `VHOST`, `ACSNOLIMIT`, `REGNOLIMIT` (opers with `groupserv/admin`) |
+| `VHOST !group` | Take the group's vhost (needs `v`) |
 | `FDROP !group`, `FFLAGS !group account changes` | Operator versions of `DROP` and `FLAGS`, with the `groupserv/fdrop` and `groupserv/fflags` permissions |
 
 `SET !group OPEN ON` only works if `enable_open_groups = yes` in the `groupserv` module block.
@@ -61,6 +62,16 @@ Members with the `c` flag (and not `b`) then get that access, exactly as if they
 
 `/msg ChanServ SET GROUPONLY #chan !group` only lets members of the group join the channel; anyone else is banned and kicked. Users with access to the channel and services operators are always let in, and banned members (`b`) count as outsiders. `SET GROUPONLY #chan OFF` turns it off. `CS INFO` shows it as "Group only".
 
-## Not done yet
+## Memos to a group
 
-Memos to groups (`m`) and group vhosts (`v`) are planned next.
+`/msg MemoServ SEND !group text` sends a copy to every member with the `m` flag (except you), through MemoServ's normal checks, so each member's memo limit, ignore list and new-memo notice or email still apply. Anyone may send one, as in Atheme. The memo starts with `[!group]`, and the send delay counts once for the whole group.
+
+## Group vhosts
+
+A services operator with `groupserv/admin` sets a vhost on the group, which may use `{account}` and `{nick}`:
+
+```
+/msg GroupServ SET !staff VHOST {account}.staff.example.net
+```
+
+Members with the `v` flag then take it with `/msg GroupServ VHOST !staff`. It shows in HostServ with the creator `GroupServ (!staff)`, and it is taken back automatically if the member loses `v`, leaves the group, or the group is dropped. Renaming the group keeps it.
