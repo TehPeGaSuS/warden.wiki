@@ -1,0 +1,1 @@
+[Warden](https://github.com/TehPeGaSuS/warden) © 2026, based on [Anope](https://github.com/anope/anope) · [Releases](https://github.com/TehPeGaSuS/warden/releases) · [Issues](https://github.com/TehPeGaSuS/warden/issues) · [Discussions](https://github.com/TehPeGaSuS/warden/discussions)
