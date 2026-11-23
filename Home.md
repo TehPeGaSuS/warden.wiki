@@ -10,6 +10,7 @@ Warden is IRC services (NickServ, ChanServ, OperServ, BotServ, HostServ, MemoSer
 * [[Supported IRCds]]: which IRCds are tested, and how much.
 * [[Running Warden]]: start, stop, reload and keep it running.
 * [[GroupServ]]: groups of accounts like `!staff`.
+* [[ChanFix]]: gives ops back in unregistered channels.
 * [[FAQ]]: common questions and problems.
 * [[Getting help]]: where to ask, and what to include.
 

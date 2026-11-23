@@ -10,6 +10,7 @@
 
 **Services**
 * [[GroupServ]]
+* [[ChanFix]]
 
 **Reference**
 * [[Supported IRCds]]
