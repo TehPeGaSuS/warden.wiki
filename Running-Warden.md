@@ -58,6 +58,25 @@ systemctl --user enable --now warden
 loginctl enable-linger $USER    # keep it running after you log out
 ```
 
+### OpenRC
+
+`make install` also puts a `warden.openrc` next to the binary, for Alpine, Gentoo and other OpenRC systems. As root:
+
+```
+cp ~/warden/bin/warden.openrc /etc/init.d/warden
+rc-update add warden default
+rc-service warden start
+```
+
+It runs Warden as the user who owns the install directory. To pick another user or pass extra arguments, put them in `/etc/conf.d/warden`:
+
+```
+WARDEN_USER="irc"
+WARDEN_ARGS="--debug"
+```
+
+`rc-service warden reload` rehashes the configuration (SIGHUP).
+
 ### cron
 
 If you can't use systemd, `conf/cron.example.sh` checks whether Warden is running and starts it if not. Copy it to `cron.sh`, edit the settings at the top, `chmod +x` it, and add a crontab entry such as:
