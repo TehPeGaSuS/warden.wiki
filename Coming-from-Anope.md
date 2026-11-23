@@ -14,6 +14,7 @@ Warden starts from Anope 2.1, so an existing Anope 2.x install can move over wit
 * **The configuration.** If there is no `warden.conf` and you did not pass `--config`, Warden loads `anope.conf` and warns you. Rename it to `warden.conf` once you are happy.
 * **RPC clients.** The JSON-RPC interface still accepts the old `anope.*` method names alongside the new `warden.*` ones, so tools such as MagIRC keep working. The old names are deprecated and will go away in a future release.
 * **XML-RPC is gone.** The `xmlrpc` module was removed; load `jsonrpc` instead (same methods, same tokens).
+* **`warden.command` accepts unregistered nicks.** A valid nick that isn't registered runs the command as that nick without an account, so `NickServ REGISTER` works over RPC again (as it did with Anope 2.0's XML-RPC). Refusals such as "You must be logged into an account" now come back as the result instead of a misleading "No such command" error, and replies no longer contain stray `\u001B` characters.
 
 ## What you need to change
 
