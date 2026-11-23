@@ -8,6 +8,9 @@
 **Moving over**
 * [[Coming from Anope]]
 
+**Services**
+* [[GroupServ]]
+
 **Reference**
 * [[Supported IRCds]]
 * [[FAQ]]

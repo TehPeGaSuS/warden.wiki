@@ -1,6 +1,6 @@
 # Warden wiki
 
-Warden is IRC services (NickServ, ChanServ, OperServ, BotServ, HostServ, MemoServ and Global) for IRC networks. It is a fork of [Anope](https://github.com/anope/anope), with a focus on networks that carry large lists (forbids, users, akills) and on UnrealIRCd.
+Warden is IRC services (NickServ, ChanServ, OperServ, BotServ, HostServ, MemoServ, GroupServ and Global) for IRC networks. It is a fork of [Anope](https://github.com/anope/anope), with a focus on networks that carry large lists (forbids, users, akills) and on UnrealIRCd.
 
 ## Start here
 
@@ -9,6 +9,7 @@ Warden is IRC services (NickServ, ChanServ, OperServ, BotServ, HostServ, MemoSer
 * [[Coming from Anope]]: move an existing Anope install over.
 * [[Supported IRCds]]: which IRCds are tested, and how much.
 * [[Running Warden]]: start, stop, reload and keep it running.
+* [[GroupServ]]: groups of accounts like `!staff`.
 * [[FAQ]]: common questions and problems.
 * [[Getting help]]: where to ask, and what to include.
 
