@@ -26,5 +26,5 @@ It is optional: uncomment the `chanfix.example.conf` include in `warden.conf` to
 
 ## Options worth knowing
 
-* `minusers` only tracks channels with at least that many users, and `exclude` skips channels matching a mask, to keep the database small on big networks.
+* `minusers` only tracks channels with at least that many users, and `exclude` skips channels matching any of its masks (e.g. `"#services*, #opers"`), to keep the database small on big networks.
 * `restrictregister = yes` stops people with a low score from registering a channel that others usually run (as in Atheme).
