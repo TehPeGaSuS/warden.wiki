@@ -32,9 +32,7 @@ Pick the ones you want. You can come back and do this later; you then need to re
 
 ```
 ./Config
-cd build
-make
-make install
+make -C build install
 ```
 
 `./Config` asks a few questions, such as where to install. If you are unsure, take the default; it installs to `~/warden`.

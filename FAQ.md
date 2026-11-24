@@ -53,7 +53,7 @@ A few Atheme formats can't be read: the old `pbkdf2` module, `pbkdf2v2` with MD5
 
 ### Can I use Anope modules?
 
-Third-party modules written for Anope 2.1 usually work after renaming `Anope::` to `Warden::` and rebuilding. Put them in `modules/third` and re-run `Config`, `make` and `make install`.
+Third-party modules written for Anope 2.1 usually work after renaming `Anope::` to `Warden::` and rebuilding. Put them in `modules/third` and re-run `./Config` and `make -C build install`.
 
 ### Will Anope's documentation apply?
 
