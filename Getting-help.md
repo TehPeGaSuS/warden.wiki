@@ -8,7 +8,7 @@ Warden is not part of Anope. Please don't take Warden questions to Anope's chann
 
 ## What to include
 
-* The output of `bin/warden --support`, which shows the version, build and system details.
+* The output of `bin/warden --version`, which shows the version and build details.
 * Which IRCd you use, and its version.
 * What you did, what you expected, and what happened instead.
 * The relevant lines from `logs/`, and anything from a run with `--nofork --debug`.

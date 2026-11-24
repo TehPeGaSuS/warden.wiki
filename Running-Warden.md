@@ -19,7 +19,7 @@ Other useful options (`warden --help` lists them all):
 * `--config=file.conf` loads a different configuration file.
 * `--readonly` makes no changes to the databases.
 * `--noexpire` stops anything from expiring. This is useful when testing a copied database.
-* `--support` prints build and environment details for a bug report.
+* `--support` is for troubleshooting: the same as `--nofork --nothird --debug`. It logs raw IRC traffic, so don't use it for normal running.
 
 ## Reloading the configuration
 
