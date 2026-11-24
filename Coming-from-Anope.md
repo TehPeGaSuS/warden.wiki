@@ -61,6 +61,7 @@ Warden starts from Anope 2.1, so an existing Anope 2.x install can move over wit
 * **`NickServ LOGOUT` re-protects your nick.** After logging out, a protected nick asks you to identify again and is changed when the protection time runs out, and certificate auto-login stays off until you identify. In Anope you could log out and keep the nick, and `LOGOUT <nick> REVALIDATE` never actually worked.
 * **Lists show dates in your timezone, and FIXED-layout lists wrap sensibly.** AKICK, ACCESS, mode locks, AKILL, SESSION, NEWS and the other lists follow `NickServ SET TIMEZONE`; columns that are empty on every row are left out, and long lines break at the right column.
 * **Account IDs stay the same across restarts with `db_json`.** Anope reads JSON numbers through a 32-bit integer, so each account's 64-bit ID changes once, on the first restart after it is created. Accounts migrated from Anope keep the ID they already have.
+* **`NickServ SAREGISTER` is built in.** `SAREGISTER <nick> <password> [email]` (privilege `nickserv/saregister`, add its `command` line from `nickserv.conf`) registers a nick for someone else, confirmed straight away. Unlike the third-party `ns_saregister`, it does not echo the password and does not log in whoever is on the nick; they are asked to identify instead. `maxemails` and forbids do not apply. Drop the third-party module if you used it.
 
 ## Suggested steps
 
