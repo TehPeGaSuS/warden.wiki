@@ -54,6 +54,16 @@ ulines { services.example.net; }
 
 The `ulines` entry is required; without it, services cannot change modes or set bans properly. Then run `/rehash` on the IRCd.
 
+### Command aliases
+
+UnrealIRCd's `aliases/anope.conf` gives users `/NS`, `/CS` and the like, but not `/GS` (GroupServ) or `/CF` (ChanFix). Warden ships [`docs/unrealircd/warden.conf`](https://github.com/TehPeGaSuS/warden/blob/main/docs/unrealircd/warden.conf) with all of them. Copy it to UnrealIRCd's `conf/aliases/` and replace `include "aliases/anope.conf";` with:
+
+```
+include "aliases/warden.conf";
+```
+
+Then `/rehash`. If you renamed a service in Warden, rename it in that file too.
+
 ## InspIRCd 4
 
 In `inspircd.conf`:
