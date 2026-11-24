@@ -14,9 +14,11 @@ Do **not** build or run Warden as root. Use the same account as your IRCd, or a 
 ## Get the source
 
 ```
-git clone https://github.com/TehPeGaSuS/warden.git
-cd warden
+git clone https://github.com/TehPeGaSuS/warden.git repo-warden
+cd repo-warden
 ```
+
+The source goes in its own folder, `repo-warden`, because Warden installs to `~/warden` by default.
 
 ## Optional: enable extra modules
 
