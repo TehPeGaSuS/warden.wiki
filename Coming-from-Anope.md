@@ -63,6 +63,8 @@ Warden starts from Anope 2.1, so an existing Anope 2.x install can move over wit
 * **Account IDs stay the same across restarts with `db_json`.** Anope reads JSON numbers through a 32-bit integer, so each account's 64-bit ID changes once, on the first restart after it is created. Accounts migrated from Anope keep the ID they already have.
 * **`NickServ SAREGISTER` is built in.** `SAREGISTER <nick> <password> [email]` (privilege `nickserv/saregister`, add its `command` line from `nickserv.conf`) registers a nick for someone else, confirmed straight away. Unlike the third-party `ns_saregister`, it does not echo the password and does not log in whoever is on the nick; they are asked to identify instead. `maxemails` and forbids do not apply. Drop the third-party module if you used it.
 * **The web panel is protected without `allowed_origins`.** In Anope an empty `allowed_origins` let any website submit the panel's forms from a logged-in user's browser; Anope 2.1.29 refuses to load until you set it. Warden instead accepts forms only from the panel's own address (the browser's Origin must match `Host` or `X-Forwarded-Host`), which works directly, behind Apache with `ProxyPreserveHost On` and through Cloudflare Tunnel. Set `allowed_origins` only if your proxy rewrites both headers.
+* **Safer database saves.** `db_json` writes to a temporary file and renames it over the database, and if the database exists but can't be read, Warden refuses to start instead of starting empty and overwriting it (and its backup) on the next save. Fix or restore the file, then start again.
+* **RPC keeps secrets back.** Account data sent over RPC no longer includes email confirmation codes, recovery-key hashes or DNS validation tokens.
 
 ## Suggested steps
 
