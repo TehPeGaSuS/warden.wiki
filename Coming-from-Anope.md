@@ -60,6 +60,7 @@ Warden starts from Anope 2.1, so an existing Anope 2.x install can move over wit
 * **DefCon works as shipped.** Uncommenting the `os_defcon` block is enough: `defaultlevel`, `sessionlimit`, `akillexpire`, `chanmodes` and `akillreason` have defaults (in Anope, Warden refused to start without them), and the example has ready-to-use `message` and `offmessage` texts. Returning to level 5 now always announces something (the `offmessage`, or the level), and a timeout no longer repeats the "raised" message. The unused `globalondefconmore` option is gone.
 * **`NickServ LOGOUT` re-protects your nick.** After logging out, a protected nick asks you to identify again and is changed when the protection time runs out, and certificate auto-login stays off until you identify. In Anope you could log out and keep the nick, and `LOGOUT <nick> REVALIDATE` never actually worked.
 * **Lists show dates in your timezone, and FIXED-layout lists wrap sensibly.** AKICK, ACCESS, mode locks, AKILL, SESSION, NEWS and the other lists follow `NickServ SET TIMEZONE`; columns that are empty on every row are left out, and long lines break at the right column.
+* **Account IDs stay the same across restarts with `db_json`.** Anope reads JSON numbers through a 32-bit integer, so each account's 64-bit ID changes once, on the first restart after it is created. Accounts migrated from Anope keep the ID they already have.
 
 ## Suggested steps
 
