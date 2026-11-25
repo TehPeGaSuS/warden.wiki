@@ -22,7 +22,7 @@ Install the libpq development package, then enable the module like any other ext
 make -C build install
 ```
 
-The Windows installer does not include the module yet.
+The Windows installer includes the module.
 
 ## Creating the database
 
@@ -96,48 +96,27 @@ Nothing needs configuring. Load `db_sql_live` with `engine = "postgresql/main"` 
 
 ## Moving from MySQL/MariaDB
 
-Stop Warden and make a backup of your MySQL database before you start.
+Stop Warden and make a backup of your MySQL database before you start. Warden copies everything in one start: accounts, channels and everything else keep their ids, and chanstats keeps its statistics and reset dates.
 
-### Services data (`db_sql` / `db_sql_live`)
+1. Create the PostgreSQL database (see above) and leave it empty.
+2. In `modules.conf`, load **both** the `mysql` and the `postgresql` modules.
+3. Point `db_sql` at PostgreSQL and tell it where to copy from:
+   ```
+   module { name = "db_sql"; engine = "postgresql/main"; convert_from = "mysql/main" }
+   ```
+   And in `chanstats.conf`:
+   ```
+   engine = "postgresql/main"
+   convert_from = "mysql/main"
+   ```
+4. Start Warden. The log says `db_sql: Copied N objects` and `Copied N statistics rows`.
+5. Remove `convert_from` and the `mysql` module when you're happy.
 
-Warden copies the data itself, going through a JSON file. Accounts, channels and everything else keep their ids.
+The copy only happens while the PostgreSQL database has no Warden tables, so a second start never copies again. If `mysql/main` can't be reached on that first start, Warden stops rather than starting with an empty database.
 
-1. Load `db_sql` on MySQL **first**, then `db_json`:
-   ```
-   module { name = "db_sql"; engine = "mysql/main" }
-   module { name = "db_json" }
-   ```
-   Start Warden and stop it again. It reads MySQL and writes `data/warden.json`.
-2. Swap them around: `db_json` first, then `db_sql` on PostgreSQL with `import = yes`:
-   ```
-   module { name = "db_json" }
-   module { name = "db_sql"; engine = "postgresql/main"; import = yes }
-   ```
-   Start Warden and stop it again. It reads the JSON file and writes everything to PostgreSQL.
-3. Keep only the PostgreSQL module and remove `import = yes`:
-   ```
-   module { name = "db_sql"; engine = "postgresql/main" }
-   ```
-   Move `warden.json` out of the way, or keep `db_json` loaded as a second copy if you like.
+If you use `db_sql_live`, do the copy with `db_sql` and switch to `db_sql_live` afterwards.
 
-If you use `db_sql_live`, do steps 1 and 2 with `db_sql` and switch back to `db_sql_live` in step 3.
-
-### Chanstats
-
-Chanstats tables are not services data, so steps 1–3 don't carry them. Copy them by hand:
-
-1. Start Warden once with chanstats on PostgreSQL, so that it creates the table, then stop it. Do this before anyone chats in a stats channel, or empty the table first with `TRUNCATE chanstats21_chanstats;`.
-2. Export from MySQL. The column list must be the same in both commands:
-   ```
-   COLS="chan,nick,type,letters,words,line,actions,smileys_happy,smileys_sad,smileys_other,kicks,kicked,modes,topics,time0,time1,time2,time3,time4,time5,time6,time7,time8,time9,time10,time11,time12,time13,time14,time15,time16,time17,time18,time19,time20,time21,time22,time23"
-   mysql -u warden -p warden -B -N -e "SELECT $COLS FROM chanstats21_chanstats" > chanstats.tsv
-   ```
-3. Import into PostgreSQL:
-   ```
-   psql -U warden warden -c "\copy chanstats21_chanstats ($COLS) FROM 'chanstats.tsv'"
-   ```
-
-If you set a chanstats `prefix`, use it in place of `chanstats21_`.
+`convert_from` works between any of the engines, e.g. SQLite to PostgreSQL. To move from a file database (`db_json`, `db_flatfile`) to SQL, use `import = yes` instead (see the `db_sql` block in `warden.example.conf`).
 
 ### sql_authentication and sql_oper queries
 
