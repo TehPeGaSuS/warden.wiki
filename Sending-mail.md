@@ -1,0 +1,62 @@
+Warden sends mail for registration and email-change confirmations, password resets, memo notifications and expiry notices. It can hand mail to a local `sendmail` program, or connect to an SMTP server itself.
+
+## Sending through an SMTP server
+
+This is the easiest way to use a mail provider, or your own mail server, without installing anything on the services machine. In the `mail` block of `warden.conf`:
+
+```
+mail
+{
+	usemail = yes
+	sendfrom = "MyNet <services@example.org>"
+
+	smtpserver = "smtp.example.org"
+	smtpusername = "services@example.org"
+	smtppassword = "secret"
+}
+```
+
+You also need `ssl_openssl` or `ssl_gnutls` loaded in `modules.conf`. Warden won't start with TLS on and neither of them loaded.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `smtpserver` | not set (use sendmail) | The SMTP server's hostname |
+| `smtptls` | `starttls` | `starttls`, `tls` (TLS from the start) or `none` |
+| `smtpport` | 587 / 465 / 25 | Follows `smtptls` |
+| `smtpusername`, `smtppassword` | not set | Log in with AUTH PLAIN or LOGIN |
+| `smtpverify` | `yes` | Check the server's certificate |
+
+### Which port?
+
+* **587 with `starttls`** is what most providers expect, and it is the default.
+* **465 with `tls`** works too. Some hosting providers block it, so if Warden logs `Connection refused` or a timeout on 465, use 587.
+* **25 with `none`** is for a mail server on the same machine or network. Many hosting providers block outgoing port 25. Warden won't send a password over a connection without TLS unless `smtpserver` is `localhost`.
+
+### Certificates
+
+With `smtpverify = yes`, the default, Warden checks that the certificate is valid for `smtpserver` and signed by a certificate authority the system trusts. Use the name on the certificate (`smtp.example.org`), not an IP address.
+
+If your server has a self-signed certificate, you can set `smtpverify = no` at your own risk. Anyone who can intercept the connection can then read the password and the mail. Warden logs a warning about it at startup and on every reload.
+
+### When something goes wrong
+
+The log (and the log channel) has one line per mail:
+
+```
+Successfully delivered mail for alice (alice@example.net)
+Unable to deliver mail for bob (bob@example.net), retrying in 1 minute: unable to connect to smtp.example.org:587: Connection refused
+Error delivering mail for carol (carol@nowhere.invalid): the server rejected the recipient: 550 5.1.1 user unknown
+```
+
+* If the server can't be reached, doesn't answer within a minute, or replies with a temporary error (4xx), Warden tries again after 1, 5 and 15 minutes.
+* A permanent error (5xx), such as a wrong password or an unknown recipient, is logged straight away with the server's reply.
+* Retries are kept in memory, so mail still waiting is lost if Warden restarts.
+* If you break the SMTP settings and `/os RELOAD`, Warden keeps running, logs a warning, and fails each mail with the same message until you fix them.
+
+## Sending through sendmail
+
+Without `smtpserver`, Warden runs `sendmailpath` (default `/usr/sbin/sendmail -it`) for each mail, as Anope does. Postfix, Exim, OpenSMTPD and msmtp all provide a compatible command.
+
+## Avoiding the spam folder
+
+Whichever way you send, use a `sendfrom` address on a domain whose SPF, DKIM and DMARC records allow the server that actually sends the mail. With a provider's SMTP server that is usually already set up for addresses at that provider. Do this before you send any mail, because some providers put new senders on blocklists quickly.

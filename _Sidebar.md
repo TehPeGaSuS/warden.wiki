@@ -4,6 +4,7 @@
 * [[Installing]]
 * [[Linking to your IRCd]]
 * [[Running Warden]]
+* [[Sending mail]]
 
 **Moving over**
 * [[Coming from Anope]]
