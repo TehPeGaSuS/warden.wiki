@@ -19,7 +19,7 @@ Install the libpq development package, then enable the module like any other ext
 
 ```
 ./extras        # choose postgresql
-cd build && make install
+make -C build install
 ```
 
 The Windows installer does not include the module yet.
