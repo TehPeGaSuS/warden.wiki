@@ -75,6 +75,25 @@ And in `chanstats.conf`:
 engine = "postgresql/main"
 ```
 
+## Live mode (`db_sql_live`)
+
+`db_sql_live` lets other programs, such as a website, a webchat or a script, read and change Warden's data while it runs.
+
+On MySQL and SQLite it polls: almost every lookup asks the database what changed. On PostgreSQL it uses notifications instead:
+
+* Warden adds a trigger (`<table>_live`) to each of its tables and a function, `warden_live_notify()`. Any insert, update or delete, from Warden or anything else, sends a notification on the `warden21_live` channel (`<prefix>live` if you set a `prefix`).
+* Warden listens on a second connection and reads only the rows that changed. Lookups never wait for the database, and changes from other programs show up within moments.
+* If that connection drops, Warden reconnects every 5 seconds and then catches up on changes and deletions it missed.
+
+Nothing needs configuring. Load `db_sql_live` with `engine = "postgresql/main"` and the log says `Using PostgreSQL notifications for live updates`. The database user needs to be allowed to create triggers and functions; the owner of the database is.
+
+### Writing from other programs
+
+* **Changing things:** update the row, e.g. `UPDATE "warden21_NickCore" SET email = 'new@example.com' WHERE display = 'alice';`. Warden doesn't need the `timestamp` column changed.
+* **Deleting things:** `DELETE` the row. Setting `timestamp` to `NULL`, which is how deletions work with MySQL live mode, still works too.
+* **Adding things:** leave `id` out; PostgreSQL assigns it. Objects point at each other by their unique ids, not by row ids. For example, a nick's `ncid` is its account's `uniqueid`. To register an account from a website, insert the `NickCore` row with a `display`, a `uniqueid` you choose (any unused number), a `pass` in a format an `enc_*` module you load understands, an `email` and `registered` (a Unix time), then the `NickAlias` row with `nick`, `ncid` = that `uniqueid`, `registered` and `last_seen`. Do it in one transaction.
+* Warden table and column names have capitals, so quote them: `"warden21_NickCore"`, `"AUTOOP"`.
+
 ## Moving from MySQL/MariaDB
 
 Stop Warden and make a backup of your MySQL database before you start.
