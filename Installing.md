@@ -7,7 +7,7 @@ Warden is built from source. These steps are for Linux and the BSDs; Windows bui
 * A C++ compiler with C++17 support (GCC or Clang).
 * CMake 3.20 or newer. Check with `cmake --version`.
 * `make` (or Ninja).
-* Optional, for extra modules: the development packages for the libraries they use (MariaDB/MySQL, SQLite, OpenSSL or GnuTLS, LDAP, PCRE2, Argon2).
+* Optional, for extra modules: the development packages for the libraries they use (MariaDB/MySQL, PostgreSQL (libpq), SQLite, OpenSSL or GnuTLS, LDAP, PCRE2, Argon2).
 
 Do **not** build or run Warden as root. Use the same account as your IRCd, or a dedicated one.
 
@@ -22,7 +22,7 @@ The source goes in its own folder, `repo-warden`, because Warden installs to `~/
 
 ## Optional: enable extra modules
 
-Some modules are disabled because they need an extra library: the MySQL and SQLite backends, LDAP, the TLS modules (needed to link over TLS), regex engines, and Argon2 password hashing. To turn them on:
+Some modules are disabled because they need an extra library: the MySQL, PostgreSQL and SQLite backends ([[PostgreSQL]] has its own page), LDAP, the TLS modules (needed to link over TLS), regex engines, and Argon2 password hashing. To turn them on:
 
 ```
 ./extras

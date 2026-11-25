@@ -12,6 +12,9 @@
 * [[GroupServ]]
 * [[ChanFix]]
 
+**Databases**
+* [[PostgreSQL]]
+
 **Reference**
 * [[Supported IRCds]]
 * [[FAQ]]
