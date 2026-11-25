@@ -54,6 +54,16 @@ Error delivering mail for carol (carol@nowhere.invalid): the server rejected the
 * "Successfully delivered" means your SMTP server accepted the mail. It then delivers it to the recipient's provider and retries for days if needed. If that provider rejects it later, for example because your server's IP is on a blocklist, Warden never sees it. Your server sends a bounce mail to the `sendfrom` address instead, so make sure someone reads that mailbox (or forward it). This works the same with sendmail.
 * If you break the SMTP settings and `/os RELOAD`, Warden keeps running, logs a warning, and fails each mail with the same message until you fix them.
 
+## Where replies go
+
+Replies go to `sendfrom` unless you set `replyto` in the `mail` block, which adds a Reply-To header to every mail, over SMTP and sendmail alike:
+
+```
+replyto = "MyNet Support <support@mynet.org>"
+```
+
+Bounces still go to `sendfrom`.
+
 ## Using Gmail
 
 Nothing needs installing on the server.
@@ -76,6 +86,7 @@ Nothing needs installing on the server.
 
 Things to know:
 * The address in `sendfrom` must be the Gmail address itself or an alias added to that account. Otherwise Gmail rewrites the From line.
+* To have replies go somewhere else (a support address on your own domain, say), set `replyto = "MyNet Support <support@mynet.org>"` in the `mail` block. Gmail leaves Reply-To alone, so any address works.
 * Gmail allows about 500 recipients a day on a personal account and 2000 on Google Workspace. Larger networks should use a provider made for sending (Mailgun, Brevo, Amazon SES, Postmark, ...) or their own mail server. The settings are the same apart from the server name and login.
 
 ## Keeping mail for registrations only
