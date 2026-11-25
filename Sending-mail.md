@@ -64,6 +64,8 @@ replyto = "MyNet Support <support@mynet.org>"
 
 Bounces still go to `sendfrom`.
 
+Use an address on the **same domain** as `sendfrom`, e.g. `support@mynet.org` when sending as `services@mynet.org`. Spam filters treat a Reply-To on another domain as phishing: on Stalwart (and rspamd) `SPOOF_REPLYTO` adds about 6 points, enough for Junk on its own, and if the Reply-To is also the recipient's own address `REPLYTO_EQ_TO_ADDR` adds 5 more. A registration confirmation sent through Gmail with a Reply-To on another domain scored 13.1 in a test; without it, 2.6.
+
 ## Using Gmail
 
 Nothing needs installing on the server.
@@ -86,7 +88,7 @@ Nothing needs installing on the server.
 
 Things to know:
 * The address in `sendfrom` must be the Gmail address itself or an alias added to that account. Otherwise Gmail rewrites the From line.
-* To have replies go somewhere else (a support address on your own domain, say), set `replyto = "MyNet Support <support@mynet.org>"` in the `mail` block. Gmail leaves Reply-To alone, so any address works.
+* To get replies at another address, set up forwarding in Gmail (Settings → Forwarding and POP/IMAP) rather than `replyto`. A Reply-To on another domain than the Gmail address is scored as spoofing (see [Where replies go](#where-replies-go)).
 * Gmail allows about 500 recipients a day on a personal account and 2000 on Google Workspace. Larger networks should use a provider made for sending (Mailgun, Brevo, Amazon SES, Postmark, ...) or their own mail server. The settings are the same apart from the server name and login.
 
 ## Keeping mail for registrations only
