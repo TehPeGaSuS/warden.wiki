@@ -78,6 +78,20 @@ Things to know:
 * The address in `sendfrom` must be the Gmail address itself or an alias added to that account. Otherwise Gmail rewrites the From line.
 * Gmail allows about 500 recipients a day on a personal account and 2000 on Google Workspace. Larger networks should use a provider made for sending (Mailgun, Brevo, Amazon SES, Postmark, ...) or their own mail server. The settings are the same apart from the server name and login.
 
+## Keeping mail for registrations only
+
+By default users can ask MemoServ to mail them each new memo (`MemoServ SET NOTIFY MAIL`, or `memo_mail` in `nickserv:defaults`). Anyone can then make Warden send mail by sending memos, which uses up a relay's daily limit. To stop that and keep mail for registration, password resets and expiry warnings, set in `memoserv.conf`:
+
+```
+module
+{
+	name = "memoserv"
+	mail = no
+}
+```
+
+`SET NOTIFY MAIL` then tells users memo mail is disabled. Their settings are kept, so `mail = yes` brings them back. If `nickserv:defaults` still has `memo_mail`, Warden logs a warning on start and reload.
+
 ## Sending through sendmail
 
 Without `smtpserver`, Warden runs `sendmailpath` (default `/usr/sbin/sendmail -it`) for each mail, as Anope does. Postfix, Exim, OpenSMTPD and msmtp all provide a compatible command. For example, [this guide](https://gist.github.com/TehPeGaSuS/62b608da29fa76c993a412fc5894ff3a) sets up msmtp with Gmail for Anope; with Warden, the `smtpserver` settings above do the same without msmtp.
