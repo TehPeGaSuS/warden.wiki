@@ -54,9 +54,33 @@ Error delivering mail for carol (carol@nowhere.invalid): the server rejected the
 * "Successfully delivered" means your SMTP server accepted the mail. It then delivers it to the recipient's provider and retries for days if needed. If that provider rejects it later, for example because your server's IP is on a blocklist, Warden never sees it. Your server sends a bounce mail to the `sendfrom` address instead, so make sure someone reads that mailbox (or forward it). This works the same with sendmail.
 * If you break the SMTP settings and `/os RELOAD`, Warden keeps running, logs a warning, and fails each mail with the same message until you fix them.
 
+## Using Gmail
+
+Nothing needs installing on the server.
+
+1. **Create an app password.** Gmail doesn't accept your normal password over SMTP. Turn on 2-step verification for the Google account, then create an app password ([video walkthrough](https://gist.github.com/user-attachments/assets/e98d4972-3d96-4b1b-8c77-483559af583c)). Google shows it only once, in groups of four with spaces in between. Write it down **without** the spaces.
+2. **Fill in the `mail` block:**
+   ```
+   mail
+   {
+   	usemail = yes
+   	sendfrom = "MyNet Services <user@gmail.com>"
+
+   	smtpserver = "smtp.gmail.com"
+   	smtpusername = "user@gmail.com"
+   	smtppassword = "abcdefghijklmnop"
+   }
+   ```
+   The defaults (`starttls` on port 587, certificate checking on) are right for Gmail.
+3. **Reload or restart Warden**, then register a test nick or use `NickServ RESETPASS` and check the log for `Successfully delivered mail`.
+
+Things to know:
+* The address in `sendfrom` must be the Gmail address itself or an alias added to that account. Otherwise Gmail rewrites the From line.
+* Gmail allows about 500 recipients a day on a personal account and 2000 on Google Workspace. Larger networks should use a provider made for sending (Mailgun, Brevo, Amazon SES, Postmark, ...) or their own mail server. The settings are the same apart from the server name and login.
+
 ## Sending through sendmail
 
-Without `smtpserver`, Warden runs `sendmailpath` (default `/usr/sbin/sendmail -it`) for each mail, as Anope does. Postfix, Exim, OpenSMTPD and msmtp all provide a compatible command.
+Without `smtpserver`, Warden runs `sendmailpath` (default `/usr/sbin/sendmail -it`) for each mail, as Anope does. Postfix, Exim, OpenSMTPD and msmtp all provide a compatible command. For example, [this guide](https://gist.github.com/TehPeGaSuS/62b608da29fa76c993a412fc5894ff3a) sets up msmtp with Gmail for Anope; with Warden, the `smtpserver` settings above do the same without msmtp.
 
 ## Avoiding the spam folder
 
