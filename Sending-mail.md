@@ -51,6 +51,7 @@ Error delivering mail for carol (carol@nowhere.invalid): the server rejected the
 * If the server can't be reached, doesn't answer within a minute, or replies with a temporary error (4xx), Warden tries again after 1, 5 and 15 minutes.
 * A permanent error (5xx), such as a wrong password or an unknown recipient, is logged straight away with the server's reply.
 * Retries are kept in memory, so mail still waiting is lost if Warden restarts.
+* "Successfully delivered" means your SMTP server accepted the mail. It then delivers it to the recipient's provider and retries for days if needed. If that provider rejects it later, for example because your server's IP is on a blocklist, Warden never sees it. Your server sends a bounce mail to the `sendfrom` address instead, so make sure someone reads that mailbox (or forward it). This works the same with sendmail.
 * If you break the SMTP settings and `/os RELOAD`, Warden keeps running, logs a warning, and fails each mail with the same message until you fix them.
 
 ## Sending through sendmail
