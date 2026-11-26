@@ -28,7 +28,7 @@ Some modules are disabled because they need an extra library: the MySQL, Postgre
 ./extras
 ```
 
-Pick the ones you want. You can come back and do this later; you then need to rebuild.
+Pick the ones you want. You can come back and do this later: run `./extras`, then `./Config -quick` (it reuses your earlier answers) and `make -C build install`.
 
 ## Configure, build and install
 

@@ -19,6 +19,7 @@ Install the libpq development package, then enable the module like any other ext
 
 ```
 ./extras        # choose postgresql
+./Config -quick # reuses your earlier answers
 make -C build install
 ```
 
