@@ -23,7 +23,7 @@ Other useful options (`warden --help` lists them all):
 
 ## Reloading the configuration
 
-Either `/msg OperServ RELOAD` from IRC, or send the process `SIGHUP`. Large forbid files are fine to reload; they take well under a second.
+Either `/OS RELOAD` from IRC, or send the process `SIGHUP`. Large forbid files are fine to reload; they take well under a second.
 
 ## Log files
 
@@ -42,7 +42,7 @@ By default each `log` block writes to a dated file (`services.log.20261123`), st
 
 ## Stopping
 
-`/msg OperServ SHUTDOWN` saves the databases and quits. `/msg OperServ RESTART` saves and starts again.
+`/OS SHUTDOWN` saves the databases and quits. `/OS RESTART` saves and starts again.
 
 ## Keeping it running
 

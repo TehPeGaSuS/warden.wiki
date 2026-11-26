@@ -51,27 +51,27 @@ Members are stored by account, not by nick. So:
 A group can be put on any channel access list by name, with ACCESS, FLAGS or the XOP commands:
 
 ```
-/msg ChanServ FLAGS #chan !staff AOP
-/msg ChanServ ACCESS #chan ADD !staff 5
-/msg ChanServ SOP #chan ADD !staff
+/CS FLAGS #chan !staff AOP
+/CS ACCESS #chan ADD !staff 5
+/CS SOP #chan ADD !staff
 ```
 
 Members with the `c` flag (and not `b`) then get that access, exactly as if they were on the list themselves: auto-op, `WHY`, every privilege. `LISTCHANS !group` shows where a group is. Renaming a group with `SET GROUPNAME` updates these entries, and dropping it removes them. A group with `SET NEVEROP ON` can't be added.
 
 ## Members-only channels
 
-`/msg ChanServ SET GROUPONLY #chan !group` only lets members of the group join the channel; anyone else is banned and kicked. Users with access to the channel and services operators are always let in, and banned members (`b`) count as outsiders. `SET GROUPONLY #chan OFF` turns it off. `CS INFO` shows it as "Group only".
+`/CS SET GROUPONLY #chan !group` only lets members of the group join the channel; anyone else is banned and kicked. Users with access to the channel and services operators are always let in, and banned members (`b`) count as outsiders. `SET GROUPONLY #chan OFF` turns it off. `CS INFO` shows it as "Group only".
 
 ## Memos to a group
 
-`/msg MemoServ SEND !group text` sends a copy to every member with the `m` flag (except you), through MemoServ's normal checks, so each member's memo limit, ignore list and new-memo notice or email still apply. Anyone may send one, as in Atheme. The memo starts with `[!group]`, and the send delay counts once for the whole group.
+`/MS SEND !group text` sends a copy to every member with the `m` flag (except you), through MemoServ's normal checks, so each member's memo limit, ignore list and new-memo notice or email still apply. Anyone may send one, as in Atheme. The memo starts with `[!group]`, and the send delay counts once for the whole group.
 
 ## Group vhosts
 
 A services operator with `groupserv/admin` sets a vhost on the group, which may use `{account}` and `{nick}`:
 
 ```
-/msg GroupServ SET !staff VHOST {account}.staff.example.net
+/GS SET !staff VHOST {account}.staff.example.net
 ```
 
-Members with the `v` flag then take it with `/msg GroupServ VHOST !staff`. It shows in HostServ with the creator `GroupServ (!staff)`, and it is taken back automatically if the member loses `v`, leaves the group, or the group is dropped. Renaming the group keeps it.
+Members with the `v` flag then take it with `/GS VHOST !staff`. It shows in HostServ with the creator `GroupServ (!staff)`, and it is taken back automatically if the member loses `v`, leaves the group, or the group is dropped. Renaming the group keeps it.

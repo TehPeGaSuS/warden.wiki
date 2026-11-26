@@ -18,11 +18,11 @@ The services server name is missing from `ulines {}` in `unrealircd.conf`, or th
 
 ### How do I make myself a services operator?
 
-Register your nick with NickServ, then add it to an `oper` block in `warden.conf` (look for the commented examples), with the type you want, such as `Services Root`. `/msg OperServ RELOAD` or restart. Identify to NickServ, and `/msg OperServ OPER LIST` should list you.
+Register your nick with NickServ, then add it to an `oper` block in `warden.conf` (look for the commented examples), with the type you want, such as `Services Root`. `/OS RELOAD` or restart. Identify to NickServ, and `/OS OPER LIST` should list you.
 
 ### Where is my database, and how do I back it up?
 
-By default it is `data/warden.json`. Warden also keeps rotating copies in `data/backups/`. To make your own copy, either stop Warden first, or run `/msg OperServ UPDATE` to write the database to disk and copy it right after.
+By default it is `data/warden.json`. Warden also keeps rotating copies in `data/backups/`. To make your own copy, either stop Warden first, or run `/OS UPDATE` to write the database to disk and copy it right after.
 
 ### I forbid a whole list of email domains and RELOAD used to freeze services.
 
@@ -34,11 +34,11 @@ That's on purpose: a list with thousands of entries can flood you off the networ
 
 ### How do I remove lots of BotServ bots?
 
-`/msg BotServ BOT DEL Spam*` removes every bot whose nick starts with `Spam`. Separate several masks with commas, and put `!` in front of a mask to keep the bots it matches, for example `BOT DEL *,!Chii,!Mahoro`. Bots defined in the configuration, such as the services themselves, are never removed.
+`/BS BOT DEL Spam*` removes every bot whose nick starts with `Spam`. Separate several masks with commas, and put `!` in front of a mask to keep the bots it matches, for example `BOT DEL *,!Chii,!Mahoro`. Bots defined in the configuration, such as the services themselves, are never removed.
 
 ### How do I add a certificate I'm not connected with right now?
 
-`/msg NickServ CERT ADD <fingerprint>`. The fingerprint is stored as **pending** for an hour (set by `pendingexpiry` in the `ns_cert` block). To confirm it, connect using that certificate and identify with your password. Until then, it logs nobody in and doesn't stop anyone else from adding it. Fingerprints are public, so this stops someone from tying your certificate to their own account. `CERT LIST` shows pending entries, and `CERT DEL` removes them.
+`/NS CERT ADD <fingerprint>`. The fingerprint is stored as **pending** for an hour (set by `pendingexpiry` in the `ns_cert` block). To confirm it, connect using that certificate and identify with your password. Until then, it logs nobody in and doesn't stop anyone else from adding it. Fingerprints are public, so this stops someone from tying your certificate to their own account. `CERT LIST` shows pending entries, and `CERT DEL` removes them.
 
 ### We're moving from Atheme. Do users keep their passwords?
 
