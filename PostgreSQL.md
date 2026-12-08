@@ -58,7 +58,7 @@ module
 ```
 
 * To use a Unix socket, set `socket` to the directory that holds it (often `/run/postgresql`). `server` is then ignored, and with peer authentication you can leave `password` empty.
-* `sslmode` takes the usual libpq values (`disable`, `prefer`, `require`, `verify-full`, ...). The default is `prefer`.
+* `sslmode` takes the usual libpq values (`disable`, `prefer`, `require`, `verify-full`, ...). The default is `prefer`, which uses TLS if the server offers it but falls back to plain text and doesn't check the certificate. For a database on another machine, use `verify-full`, so the password and data can't be read or redirected on the way. libpq then needs the CA that signed the server's certificate: put it in `~/.postgresql/root.crt` of the user Warden runs as, or point the `PGSSLROOTCERT` environment variable at it (with libpq 16 or later, `PGSSLROOTCERT=system` uses the system's trusted CAs).
 
 Then point the modules that should use it at `postgresql/main`. For example, in `warden.conf`:
 

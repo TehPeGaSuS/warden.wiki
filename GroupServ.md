@@ -28,7 +28,8 @@ It is included by default through `groupserv.example.conf`. Remove that `include
 | `DROP !group [key]` | Drop a group you founded; the first call gives you the key |
 | `FLAGS !group [account [changes]]` | List members (needs `A`), or change someone's flags (needs `f`), e.g. `FLAGS !staff alice +Ac`. Anyone can leave with `FLAGS !group yourname -*` |
 | `JOIN !group` | Join an open group, or one you were invited to; you get its join flags |
-| `INVITE !group account` | Invite an account (needs `i`); they are told, or get a memo if offline |
+| `INVITE !group account` | Invite an account (needs `i`); they are told, or get a memo if offline. Invitations expire after `inviteexpire` (14 days by default) |
+| `UNINVITE !group [account]` | Withdraw an account's invitation (needs `i`), or decline your own without an account |
 | `INFO !group` | Show a group; founders and member count only for members, unless it is public |
 | `LIST [pattern]` | List public groups (all groups for opers with `groupserv/auspex`) |
 | `LISTCHANS !group` | Channel access lists the group is on (needs `c`) |
